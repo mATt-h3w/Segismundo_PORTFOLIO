@@ -91,7 +91,7 @@ body {
     inset: 0;
     z-index: 10;
     background-color: white;
-    overflow-y: auto;
+    overflow-y: hidden;
     display: flex;
     animation: pageIn 0.9s ease-out both;
 }
@@ -147,6 +147,7 @@ body {
 .layout{
     display: flex;
     flex: 1;
+    min-height: 0;
     position: relative;
     overflow: hidden;
 }
@@ -182,12 +183,93 @@ body {
 .content{
     flex: 1;
     padding: 50px;
-    text-align: center;
-    transition: transform 1s ease;
+    text-align: left;
+    overflow-y: auto;
+    transition: padding-left 1s ease;
 }
 
-.layout.shifted .content{
-    transform: translateX(75px);
+.content p{
+    border: 2px solid #000;
+    border-radius: 4px;
+    padding: 15px 20px;
+    margin: 0 0 20px;
+    max-width: 700px;
+    background-color: #f4f4f4;
+}
+
+.site-footer{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin: 60px -50px -50px;
+    padding: 40px 50px;
+    background-color: #141414;
+    color: #fff;
+    text-align: left;
+}
+
+.footer-col{
+    flex: 1;
+    min-width: 160px;
+}
+
+.footer-title{
+    display: block;
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.footer-sub{
+    display: block;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.footer-col h4{
+    margin: 0 0 15px;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.footer-col ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col li{
+    margin-bottom: 12px;
+}
+
+.footer-col a{
+    color: #aaa;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-col a:hover{
+    color: #fff;
+}
+
+.content h2,
+.content p{
+    transition: margin-left 1s ease;
+}
+
+.layout.shifted .content h2,
+.layout.shifted .content p{
+    margin-left: 150px;
+}
+
+.page.show .layout{
+    animation: contentIn 1s ease-out 2.5s both;
+}
+
+@keyframes contentIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
 }
 
 /* Circular transition */
