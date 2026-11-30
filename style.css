@@ -3,13 +3,21 @@ body {
     margin: 0;
 }
 
+/*Intro Animation*/
+
 .intro {
-   min-height: 100vh;
-   display: flex;
-   flex-direction: column;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
+    --mx: 50vw;
+    --my: 50vh;
+    background:
+        radial-gradient(circle at var(--mx) var(--my), #8fa8ff 0%, rgba(143, 168, 255, 0) 45%),
+        radial-gradient(circle at calc(100% - var(--mx)) calc(100% - var(--my)), #1bd367 0%, rgba(255, 179, 209, 0) 45%),
+        #6f7797;
 }
 
 .line1 {
@@ -37,6 +45,7 @@ body {
 }
 .intro{
     position: relative;
+    z-index: 0;
 }
 
 .line1, .line2, .line3 {
@@ -69,6 +78,8 @@ body {
     display: none;
 }
 
+/*After Intro Animation*/
+
 .page{
     display: none;
     min-height: 100vh;
@@ -76,9 +87,20 @@ body {
 }
 
 .page.show {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background-color: white;
+    overflow-y: auto;
     display: flex;
-    animation: fadeUp 1s ease-in-out forwards;
+    animation: pageIn 0.9s ease-out both;
 }
+
+@keyframes pageIn {
+    from { opacity: 0; transform: scale(0.98) translateY(16px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
 
 .topbar{
     display: flex;
@@ -86,6 +108,15 @@ body {
     gap: 20px;
     padding: 15px 30px;
     border-bottom: 2px solid #000;
+}
+
+.page.show .topbar{
+    animation: slideRight 1.5s ease-out 1s both;
+}
+
+@keyframes slideRight {
+    from { transform: translateX(-100%); opacity: 0; }
+    to   { transform: translateX(0); opacity: 1; }
 }
 
 .menu-button{
@@ -116,13 +147,26 @@ body {
 .layout{
     display: flex;
     flex: 1;
+    position: relative;
+    overflow: hidden;
 }
 
 .sidebar{
-    width: 250px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 150px;
     background-color: #f4f4f4;
     padding: 20px;
     box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    transform: translateX(-100%);
+    transition: transform 1s ease;
+    z-index: 5;
+}
+
+.sidebar.open{
+    transform: translateX(0);
 }
 
 .sidebar ul{
@@ -137,5 +181,38 @@ body {
 
 .content{
     flex: 1;
-    padding: 40px;
+    padding: 50px;
+    text-align: center;
+    transition: transform 1s ease;
+}
+
+.layout.shifted .content{
+    transform: translateX(75px);
+}
+
+/* Circular transition */
+.wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgb(38, 214, 156);
+    clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+    opacity: 1;
+    pointer-events: none;
+}
+
+.wipe.go {
+    animation:
+        wipeGrow 0.8s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+        wipeFade 0.8s ease-out 0.8s forwards;
+}
+
+@keyframes wipeGrow {
+    from { clip-path: circle(0 at var(--x) var(--y)); }
+    to   { clip-path: circle(150% at var(--x) var(--y)); }
+}
+
+@keyframes wipeFade {
+    from { opacity: 1; }
+    to   { opacity: 0; }
 }
