@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio ni Matt</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
     <section class="intro" id="intro">
@@ -14,54 +17,131 @@
         <p class="hint">Click anywhere to Continue</p>
     </section>
 
-    <div class="page" id="about">
-        <header class="topbar">
-            <button class="menu-button" id="menu-button">&#9776;</button>
-            <div class="pfp" >pfp</div>
-            <h1 class="site-name">Portfolio</h1>
-        </header>
-        
+        <div class="page" id="about">
+
+        <nav class="navbar">
+            <a href="#about-me">About</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#projects">Projects</a>
+        </nav>
+
         <div class="layout">
-        <div class="main">
-            <nav class="sidebar" id="sidebar">
-                <ul>
-                     <li><a href="certificates.html" target="_blank">Certificates</a></li>
-                     <li><a href="mailto:matthew.segismundo@cvsu.edu.ph">Contact</a></li>
-                </ul>
-            </nav>
-            
-            <section class="content">
-                <h2>About Me</h2>
-                <p>Ako si Buloy. UWHAHAHHHA</p>
-                <p>I'm a web developer with a passion for creating interactive and user-friendly websites. I have experience in HTML, CSS, JavaScript, and various web development frameworks. I enjoy learning new technologies and continuously improving my skills.</p>
-                <p>In my free time, I like to work on personal projects, contribute to open-source, and explore new trends in web development. I believe in the power of collaboration and always strive to create meaningful and impactful digital experiences.</p>
-                <p>Feel free to explore my portfolio and get in touch if you'd like to collaborate or have any questions!</p>
-            </section>
+            <div class="main">
+                <section class="content">
+
+                    <section class="block" id="about-me">
+                        <span class="eyebrow">01 / About</span>
+                        <h2>About Me</h2>
+                        <p class="lead">Ako si Buloy. UWHAHAHHHA</p>
+                        <p>I'm a 2nd Year college student with a passion for creating interactive and user-friendly websites. I enjoy learning new technologies and continuously improving my skills.</p>
+                        <p>In my free time, I like to work on personal projects and explore new trends in web development. I believe in the power of collaboration and always strive to create meaningful and impactful digital experiences.</p>
+                        <p>Feel free to explore my portfolio!</p>
+                    </section>
+
+                    <section class="block" id="certificates">
+    <h2>Certificates</h2>
+    <p class="cert-meta">Collaborative Online International Learning &middot; Object Oriented Programming &middot; UiTM &times; CvSU &middot; Nov 27, 2026</p>
+
+    <div class="cert-grid">
+        <figure class="cert">
+            <a href="certificates/oop-1-classes-objects.pdf" target="_blank" rel="noopener">
+                <span class="cert-img"><img src="certificates/oop-1-classes-objects.jpg" alt="Certificate of Participation: The DNA of Software, Classes and Objects" width="1212" height="857" loading="lazy"></span>
+                <figcaption>
+                    <span class="cert-no">01</span>
+                    <span class="cert-title">The DNA of Software: Classes and Objects</span>
+                    <span class="cert-open">PDF &#8599;</span>
+                </figcaption>
+            </a>
+        </figure>
+
+        <figure class="cert">
+            <a href="certificates/oop-2-encapsulation.pdf" target="_blank" rel="noopener">
+                <span class="cert-img"><img src="certificates/oop-2-encapsulation.jpg" alt="Certificate of Participation: Data Security Starts Here, The Power of Encapsulation" width="1212" height="857" loading="lazy"></span>
+                <figcaption>
+                    <span class="cert-no">02</span>
+                    <span class="cert-title">Data Security Starts Here: The Power of Encapsulation</span>
+                    <span class="cert-open">PDF &#8599;</span>
+                </figcaption>
+            </a>
+        </figure>
+
+        <figure class="cert">
+            <a href="certificates/oop-3-inheritance.pdf" target="_blank" rel="noopener">
+                <span class="cert-img"><img src="certificates/oop-3-inheritance.jpg" alt="Certificate of Participation: Code Reuse Made Easy, Exploring Inheritance in OOP" width="1212" height="857" loading="lazy"></span>
+                <figcaption>
+                    <span class="cert-no">03</span>
+                    <span class="cert-title">Code Reuse Made Easy: Exploring Inheritance in OOP</span>
+                    <span class="cert-open">PDF &#8599;</span>
+                </figcaption>
+            </a>
+        </figure>
+
+        <figure class="cert">
+            <a href="certificates/oop-4-polymorphism.pdf" target="_blank" rel="noopener">
+                <span class="cert-img"><img src="certificates/oop-4-polymorphism.jpg" alt="Certificate of Participation: Write Once, Adapt Everywhere, Understanding Polymorphism" width="1212" height="857" loading="lazy"></span>
+                <figcaption>
+                    <span class="cert-no">04</span>
+                    <span class="cert-title">Write Once, Adapt Everywhere: Understanding Polymorphism</span>
+                    <span class="cert-open">PDF &#8599;</span>
+                </figcaption>
+            </a>
+        </figure>
+    </div>
+</section> 
+
+                    <section class="block" id="projects">
+    <h2>Projects</h2>
+
+    <article class="project">
+        <div class="project-head">
+            <h3>FPSMonitor</h3>
+            <a class="project-get" href="https://github.com/mATt-h3w/Version-4/blob/main/FPSMonitor_v6.1.zip" target="_blank" rel="noopener">Get v6.1 (.zip)</a>
         </div>
+        <p>An Android app, written in Kotlin, that puts a floating FPS counter on top of any game. It shows FPS, frame time, and a live frame-time graph, and keeps track of today's playtime and what app you used.</p>
+        <p>It runs on Android 8 and up. It uses Shizuku to read frame timings without root or a PC, and it has no internet permission.</p>
+        <div class="versions" role="group" aria-label="Pick an FPSMonitor version">
+            <button type="button" aria-pressed="false" data-info="The starting point here: FPS, frame time, 1% low, a live graph, playtime history and dark mode.">4</button>
+            <button type="button" aria-pressed="false" data-info="Resize freely from a corner grip. Reconnects to Shizuku and says why nothing is being measured.">4.1</button>
+            <button type="button" aria-pressed="false" data-info="Keeps working if the Shizuku helper fails to start. Text that doesn’t fit is hidden, not cut in half.">4.3</button>
+            <button type="button" aria-pressed="false" data-info="Small code fix for a wrong Process type.">4.4</button>
+            <button type="button" aria-pressed="false" data-info="FPS in the status bar, a hide button, fading when idle and parking in the corner when a game closes.">5</button>
+            <button type="button" aria-pressed="false" data-info="Added a second status bar icon for frame time.">5.1</button>
+            <button type="button" aria-pressed="false" data-info="The overlay collapses into a ••• button, one notification again and a “What’s new” screen.">5.2</button>
+            <button type="button" aria-pressed="false" data-info="The version label now comes from the installed app, not typed text.">5.3.1</button>
+            <button type="button" aria-pressed="false" data-info="The overlay can’t be dragged or resized off the screen.">6</button>
+            <button type="button" aria-pressed="true" data-info="Fixes the overlay hanging off screen in landscape games. The ••• button returns to its old spot.">6.1</button>
+        </div>
+        <div class="version-info" aria-live="polite">
+             <strong id="version-name">Version 6.1</strong>
+             <span id="version-text">Fixes the overlay hanging off screen in landscape games. The ••• button returns to its old spot.</span>
+        </div>
+    </article>
+</section>
 
-        <footer class="site-footer">
-        <div class="footer-col footer-brand">
-        <span class="footer-title">Segismundo Matthew</span>
-        <span class="footer-sub">Masakit sa ulo sir pero para sa grade kaya :)</span>
-    </div>
+                </section>
+            </div>
 
-    <div class="footer-col">
-        <h4>Contact</h4>
-        <ul>
-            <li><a href="mailto:matthew.segismundo@cvsu.edu.ph">matthew.segismundo@cvsu.edu.ph</a></li>
-            <li><a href="https://github.com/mATt-h3w" target="_blank">github.com/mATt-h3w</a></li>
-        </ul>
-    </div>
+            <footer class="site-footer">
+                <div class="footer-col footer-brand">
+                    <span class="footer-title">Segismundo Matthew</span>
+                    <span class="footer-sub">Masakit sa ulo sir pero para sa grade kaya :)</span>
+                </div>
 
-    <div class="footer-col">
-        <h4>Documents</h4>
-        <ul>
-            <li><a href="certificates.html" target="_blank">Certificates</a></li>
-        </ul>
-    </div>
-</footer>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:matthew.segismundo@cvsu.edu.ph">matthew.segismundo@cvsu.edu.ph</a></li>
+                        <li><a href="https://github.com/mATt-h3w" target="_blank">github.com/mATt-h3w</a></li>
+                    </ul>
+                </div>
 
-            
+                <div class="footer-col">
+                    <h4>Documents</h4>
+                    <ul>
+                        <li><a href="#projects">Projects</a></li>
+                    </ul>
+                </div>
+            </footer>
         </div>
     </div>
     <div class="wipe" id="wipe"></div>

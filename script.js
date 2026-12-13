@@ -36,11 +36,26 @@ intro.addEventListener('click', (e) => {
     }, 800);
 });
 
-const menuButton = document.getElementById('menu-button');
-const sidebar = document.getElementById('sidebar');
-const layout = document.querySelector('.layout');
+// Fade-in on scroll
+const revealTargets = document.querySelectorAll('.eyebrow, .block h2, .block p, .cert, .big-link, .contact-row');
+revealTargets.forEach((el) => el.classList.add('reveal'));
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15 });
 
-menuButton.addEventListener('click', () => {
-    sidebar.classList.toggle('open');
-    layout.classList.toggle('shifted');
+revealTargets.forEach((el) => observer.observe(el));
+
+// Clickable version timeline
+const versionButtons = document.querySelectorAll('.versions button');
+versionButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+        versionButtons.forEach((b) => b.setAttribute('aria-pressed', b === button));
+        document.getElementById('version-name').textContent = 'Version ' + button.textContent;
+        document.getElementById('version-text').textContent = button.dataset.info;
+    });
 });
