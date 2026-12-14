@@ -471,3 +471,130 @@ body {
         padding: 32px 24px;
     }
 }
+
+/* ===== Colour theme: cobalt ===== */
+:root{
+    --paper: #f5f6f8;   /* page background */
+    --ink: #101736;     /* text, footer */
+    --muted: #525a73;   /* paragraphs */
+    --line: #d7dbe6;    /* borders */
+    --accent: #2743e3;  /* cobalt */
+    --spark: #ffc83d;   /* marigold */
+}
+
+/* Intro */
+.intro{
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: #fff;
+    letter-spacing: -0.02em;
+    background:
+        radial-gradient(circle at var(--mx) var(--my), #5b78ff 0%, transparent 45%),
+        radial-gradient(circle at calc(100% - var(--mx)) calc(100% - var(--my)), #0b1450 0%, transparent 50%),
+        var(--accent);
+}
+.hint{ color: var(--spark); letter-spacing: normal; }
+.wipe{ background: var(--accent); }
+
+/* Page */
+.eyebrow{ color: #fff; }
+.project-get:hover,
+.project-get:focus-visible{ color: #fff; }
+.navbar{ background-color: rgba(16, 23, 54, 0.92); }
+.navbar a{ color: #fff; }
+.navbar a:hover{ background-color: var(--spark); color: var(--ink); }
+.site-footer{ background-color: var(--ink); }
+.footer-col h4{ color: var(--spark); }
+.footer-sub,
+.footer-col a{ color: #b9c0da; }
+.footer-col a:hover{ color: #fff; }
+
+/* ===== Intro: dark layered title ===== */
+.intro{
+    overflow: hidden;
+    color: #fff7ec;
+    background:
+        radial-gradient(circle at var(--mx) var(--my), #4a4a4e 0%, transparent 50%),
+        #1c1c1e;
+}
+.intro::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.line3{ width: 100%; }
+.title{
+    margin: 0;
+    font: 900 clamp(3.4rem, 15vw, 12rem)/1.1 'Figtree', sans-serif;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+.title span{
+    display: inline-block;
+    position: relative;
+    margin-right: -0.06em;
+    text-shadow: -0.05em 0 0.1em rgba(0, 0, 0, 0.6), 0 0.08em 0.2em rgba(0, 0, 0, 0.45);
+}
+.trace{
+    display: block;
+    width: min(600px, 80%);
+    height: 40px;
+    margin: 8px auto 12px;
+    fill: none;
+    stroke: #fff7ec;
+    stroke-width: 1.5;
+}
+.byline{
+    margin: 0;
+    padding: 0 16px;
+    font: 500 1.1rem 'Figtree', sans-serif;
+}
+.hint{ color: #a9a6a1; }
+
+/* ===== Contents: same look as the intro ===== */
+:root{
+    --paper: #1c1c1e;
+    --ink: #fff7ec;
+    --muted: #b9b5ad;
+    --line: #3b3b40;
+    --accent: #fff7ec;
+}
+.page.show{ background-color: var(--paper); }
+.content{
+    font-family: 'Figtree', sans-serif;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+}
+.block h2{
+    font-family: 'Figtree', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.6rem, 11vw, 7.5rem);
+    text-transform: lowercase;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+.block h2 span{
+    display: inline-block;
+    position: relative;
+    margin-right: -0.05em;
+    text-shadow: -0.05em 0 0.1em rgba(0, 0, 0, 0.65), 0 0.08em 0.2em rgba(0, 0, 0, 0.5);
+}
+.block p.lead, .project h3, .cert-title{
+    font-family: 'Figtree', sans-serif;
+    font-weight: 900;
+}
+.cert-title{ font-weight: 500; font-size: 1.15rem; }
+.eyebrow{ color: #1c1c1e; }
+.project-get:hover,
+.project-get:focus-visible{ background-color: #b9b5ad; color: #1c1c1e; }
+.navbar{ background-color: rgba(43, 43, 47, 0.92); }
+.navbar a:hover{ background-color: #fff7ec; color: #1c1c1e; }
+.site-footer{ background-color: #121214; }
+.footer-col h4{ color: #fff7ec; }
+.footer-sub, .footer-col a{ color: #b9b5ad; }
+.wipe{ background: #2b2b2f; }
+
+/* Intro text disappears as soon as you click */
+body{ background-color: #1c1c1e; }
+.intro.clicked > *{ visibility: hidden; }

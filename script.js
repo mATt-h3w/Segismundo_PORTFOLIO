@@ -28,6 +28,7 @@ intro.addEventListener('click', (e) => {
     if (entered) return;
     entered = true;
     wipe.style.setProperty('--x', e.clientX + 'px');
+    intro.classList.add('clicked');
     wipe.style.setProperty('--y', e.clientY + 'px');
     wipe.classList.add('go');
     setTimeout(() => {
@@ -59,3 +60,21 @@ versionButtons.forEach((button) => {
         document.getElementById('version-text').textContent = button.dataset.info;
     });
 });
+
+// Overlapping letters on section titles, like the intro
+document.querySelectorAll('.block h2').forEach((heading) => {
+    const text = heading.textContent;
+    heading.setAttribute('aria-label', text);
+    heading.textContent = '';
+    for (const letter of text) {
+        if (letter === ' ') {
+            heading.append(' ');
+            continue;
+        }
+        const span = document.createElement('span');
+        span.textContent = letter;
+        span.setAttribute('aria-hidden', 'true');
+        heading.append(span);
+    }
+});
+
