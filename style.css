@@ -498,6 +498,21 @@ body {
 /* Page */
 .eyebrow{ color: #fff; }
 .project-get:hover,
+.project-video{
+    margin: 32px 0 0;
+}
+.project-video video{
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    background-color: #000;
+    border: 1px solid var(--line);
+}
+.project-video figcaption{
+    padding-top: 10px;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
 .project-get:focus-visible{ color: #fff; }
 .navbar{ background-color: rgba(16, 23, 54, 0.92); }
 .navbar a{ color: #fff; }

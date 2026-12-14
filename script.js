@@ -38,8 +38,7 @@ intro.addEventListener('click', (e) => {
 });
 
 // Fade-in on scroll
-const revealTargets = document.querySelectorAll('.eyebrow, .block h2, .block p, .cert, .big-link, .contact-row');
-revealTargets.forEach((el) => el.classList.add('reveal'));
+const revealTargets = document.querySelectorAll('.eyebrow, .block h2, .block p, .cert, .big-link, .contact-row, .project-video');revealTargets.forEach((el) => el.classList.add('reveal'));
 const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (entry.isIntersecting) {
